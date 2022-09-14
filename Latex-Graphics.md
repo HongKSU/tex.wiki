@@ -5,9 +5,16 @@ When using \Latex's graphics packages, the necessary space for the typeset mater
 ### The \includegraphics syntax in the graphics package
 \includegraphics*[llx, lly][urx, ury]{file}
 
+if [urx,ury] is present, it specifies the coordinates of the upper-right corner of the image as a pair of \TeX dimensions. The default units
+are big (PostScript) points, thus [1in,1in] and [72,72] are equivalent.
+
+If only one optional argument is given, the lower-left corner of the image is assumed to be located at (0,0).
 [https://latexref.xyz/_005cincludegraphics.html](https://latexref.xyz/_005cincludegraphics.html)
 
 ## 22.3.1 \includegraphics
+graphics: \includegraphics[⟨llx,lly⟩][⟨urx,ury⟩]{⟨file⟩}
+
+graphicx: \includegraphics[⟨key val list⟩]{⟨file⟩}
 
 ### Synopses for graphics package:
 
@@ -26,9 +33,41 @@ When using \Latex's graphics packages, the necessary space for the typeset mater
 ### Synopses for graphicx package:
 
 \includegraphics{filename}
+
 \includegraphics[key-value list]{filename}
+
 \includegraphics*{filename}
+
 \includegraphics*[key-value list]{filename}
+
+### \scalebox{
+\scalebox{h-scale}[v-scale]{material} The first 2 arguments (h-scale and v-scale) specify the factors by which the material is to be scaled in the horizontal and vertical dimensions, respectively. If the optional second argument is omitted, the first one applies to both dimensions.
+
+### \resizebox{
+\resizebox*{h-dim}{v-dim}{material} When the aspect ratio of the material should be maintained, then it is enough to specify one of the dimensions, replacing the other dimension with a "!" sign.
+
+\resizebox{2cm}{!}{%
+
+begin{tabular}
+\end{tabular}
+}}\HR
+
+\resizebox{\width}{.7\totalheight}{%
+
+begin{tabular}
+\end{tabular}
+}}\HR
+
+
+
+\resizebox{\width}{.7\height}{%
+
+begin{tabular}
+\end{tabular}
+}}\HR
+
+\resizebox based its calculations on the height of the LaTex material, while \resizebox* command take into account the total height (the depth plus the height) of the tex box.
+
 Include a graphics file. The starred form \includegraphics* will clip the graphic to the size specified, while for the unstarred form any part of the graphic that is outside the box of the specified size will over-print the surrounding area.
 
 This
@@ -36,9 +75,13 @@ This
 \usepackage{graphicx}  % in preamble
   ...
 \begin{center}
+
   \includegraphics{plot.pdf}
+
 \end{center}
-will incorporate into the document the graphic in plot.pdf, centered and at its nominal size. You can also give a path to the file, as with \includegraphics{graphics/plot.pdf}. To specify a list of locations to search for the file, see [\graphicspath](https://latexref.xyz/_005cgraphicspath.html).
+
+will incorporate into the document the graphic in plot.pdf, centered and at its nominal size. You can also give a path to the file, as with \includegraphics{graphics/plot.pdf}. To specify a list of locations to search for the file, see [\graphicspath]
+(https://latexref.xyz/_005cgraphicspath.html).
 
 If your filename includes spaces then put it in double quotes. An example is \includegraphics{"sister picture.jpg"}.
 
@@ -49,10 +92,15 @@ If your file name contains dots before the extension then you can hide them with
 This example puts a graphic in a figure environment so LaTeX can move it to the next page if fitting it on the current page is awkward (see [figure](https://latexref.xyz/figure.html)).
 
 \begin{figure}
+
   \centering
+
   \includegraphics[width=3cm]{lungxray.jpg}
+
   \caption{The evidence is overwhelming: don't smoke.}  \label{fig:xray}
+
 \end{figure}
+
 This places a graphic that will not float, so it is sure to appear at this point in the document even if makes LaTeX stretch the text or resort to blank areas on the page. It will be centered and will have a caption.
 
 \usepackage{caption}  % in preamble
